@@ -71,7 +71,9 @@ Then open http://localhost:3000.
 - [x] Gallery with an accessible lightbox
 - [x] Contact modal
 - [x] Build-time image optimization
-- [ ] Accessibility and performance review
+- [x] Search engine basics: robots.txt, sitemap and structured data
+- [x] Custom 404 page
+- [x] Accessibility and performance review
 - [ ] Deployment to production
 
 ## Copyright
