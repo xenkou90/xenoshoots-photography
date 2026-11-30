@@ -19,6 +19,15 @@ const imageClasses = cn(
   "group-focus-visible:scale-103 group-focus-visible:brightness-105",
 );
 
+// Thumbnail display widths, matching the gallery page's padding (20px each side)
+// and the grid's gaps (10px, 15px from 768px, 20px from 1400px).
+// If the padding or gaps change, update these numbers too.
+const thumbnailSizes = [
+  "(min-width: 87.5rem) calc((50vw - 80px) / 3)",
+  "(min-width: 48rem) calc((50vw - 55px) / 2)",
+  "calc((100vw - 50px) / 2)",
+].join(", ");
+
 type GalleryGridProps = {
   photos: Photo[];
   onOpen: (index: number) => void;
@@ -39,7 +48,7 @@ export default function GalleryGrid({ photos, onOpen }: GalleryGridProps) {
             <ResponsivePhoto
               photo={photo}
               priority={index < 3}
-              sizes="(min-width: 87.5rem) 17vw, (min-width: 48rem) 25vw, 50vw"
+              sizes={thumbnailSizes}
               className={imageClasses}
             />
           </button>
