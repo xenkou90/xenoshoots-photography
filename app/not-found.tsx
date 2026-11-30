@@ -18,9 +18,10 @@ const buttonClasses = cn(
 export default function NotFound() {
   return (
     <div className="relative flex flex-1 flex-col items-center justify-end overflow-hidden">
+      {/* No `priority` here: Next.js sends this page's content along with every
+      page, and a high-priority image would be preloaded on all of them. */}
       <ResponsivePhoto
         photo={notFoundPhoto}
-        priority
         sizes="(min-width: 48rem) 50vw, 80vh"
         className="absolute inset-0 size-full object-cover"
       />
