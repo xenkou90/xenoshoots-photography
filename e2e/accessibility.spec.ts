@@ -54,3 +54,10 @@ test("open contact modal has no detectable accessibility violations", async ({
   await expect(contact).toHaveCSS("opacity", "1");
   await expectNoViolations(page);
 });
+
+test("404 page has no detectable accessibility violations", async ({
+  page,
+}) => {
+  await page.goto("/this-page-does-not-exist");
+  await expectNoViolations(page);
+});
