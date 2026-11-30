@@ -77,3 +77,8 @@ function getGalleryPhoto(name: string): Photo {
 }
 
 export const heroPhoto = getGalleryPhoto("xenoshoots-gallery-11");
+
+export const notFoundPhoto: Photo = {
+  name: "xenoshoots-404",
+  alt: "The number 404, hand-lettered in the Xeno Shoots script with a deep purple shadow, on a dark grey background.",
+};
