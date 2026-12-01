@@ -2,13 +2,13 @@
 
 [![CI](https://github.com/xenkou90/xenoshoots-photography/actions/workflows/ci.yml/badge.svg)](https://github.com/xenkou90/xenoshoots-photography/actions/workflows/ci.yml)
 
-Portfolio website for Xeno Shoots, a product photographer based in Greece. This is a ground-up rebuild of the current site at [xenoshoots.site](https://xenoshoots.site), moving from vanilla HTML, CSS and JavaScript to **Next.js, React, TypeScript and Tailwind CSS**.
+Portfolio website for Xeno Shoots, a product photographer based in Greece, live at **[xenoshoots.site](https://xenoshoots.site)**. It's a ground-up rebuild of the original site, moving from vanilla HTML, CSS and JavaScript to **Next.js, React, TypeScript and Tailwind CSS**.
 
-> **Status:** in progress. The live site still runs the original version ([source](https://github.com/xenkou90/xenoshoots-portfolio)) until this rebuild is complete.
+> **Status:** live since December 2026. The original version's source remains at [xenoshoots-portfolio](https://github.com/xenkou90/xenoshoots-portfolio).
 
 ## Why rebuild it
 
-The original site works, but its structure made it hard to maintain:
+The original site worked, but its structure made it hard to maintain:
 
 - The sidebar, mobile navigation and modals were copied into every HTML page, so content drifted apart between pages.
 - Behavior and styling were connected only by class names across separate files. For example, one CSS rule silently overrode the lightbox's click handling in the JavaScript.
@@ -54,7 +54,32 @@ Then open http://localhost:3000.
 
 ## Deployment
 
-`npm run build` produces a folder of plain HTML, CSS, JavaScript and images in `out/`. The plan is to serve that folder with nginx on a self-managed server, so no Node.js process runs in production.
+The site is a static export served by nginx on a Hetzner server running Ubuntu. HTTPS certificates come from Let's Encrypt and are renewed automatically by Certbot.
+
+```bash
+npm run deploy
+```
+
+The deploy script runs only from a clean `main` that matches GitHub, so everything deployed has passed CI. It builds the site, uploads `out/` with rsync into a new release folder on the server, and switches the `current` link to it. The five newest releases are kept. It connects to an SSH host named `xeno-vps`, defined in `~/.ssh/config`.
+
+```
+/var/www/xenoshoots-photography/
+├── releases/<date>-<commit>/   one folder per deploy
+└── current -> releases/...     the live release, served by nginx
+```
+
+The nginx configuration is versioned in [`deploy/nginx/xenoshoots.site.conf`](deploy/nginx/xenoshoots.site.conf). To change it, copy it to the server, install it as `/etc/nginx/sites-available/xenoshoots.site`, test with `sudo nginx -t`, and apply with `sudo systemctl reload nginx`.
+
+### Rolling back
+
+List the releases, then point `current` at the one to restore:
+
+```bash
+ssh xeno-vps "ls /var/www/xenoshoots-photography/releases"
+ssh xeno-vps "cd /var/www/xenoshoots-photography && ln -sfn releases/RELEASE_NAME current.new && mv -T current.new current"
+```
+
+Replace `RELEASE_NAME` with a folder name from the list. The switch is instant.
 
 ## Workflow
 
@@ -75,7 +100,7 @@ Then open http://localhost:3000.
 - [x] Search engine basics: robots.txt, sitemap and structured data
 - [x] Custom 404 page
 - [x] Accessibility and performance review
-- [ ] Deployment to production
+- [x] Deployment to production
 
 ## Copyright
 
