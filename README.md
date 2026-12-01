@@ -41,15 +41,16 @@ npm run dev
 
 Then open http://localhost:3000.
 
-| Command             | What it does                                                            |
-| ------------------- | ----------------------------------------------------------------------- |
-| `npm run dev`       | Start the development server                                            |
-| `npm run format`    | Format all files with Prettier                                          |
-| `npm run lint`      | Check the code with ESLint                                              |
-| `npm run typecheck` | Check types with TypeScript                                             |
-| `npm run build`     | Build the static site into `out/`                                       |
-| `npm run test:e2e`  | Run the end-to-end and accessibility tests against `out/` (build first) |
-| `npx serve out`     | Preview the production build locally                                    |
+| Command             | What it does                                                                                |
+| ------------------- | ------------------------------------------------------------------------------------------- |
+| `npm run dev`       | Start the development server                                                                |
+| `npm run format`    | Format all files with Prettier                                                              |
+| `npm run lint`      | Check the code with ESLint                                                                  |
+| `npm run typecheck` | Check types with TypeScript                                                                 |
+| `npm run build`     | Build the static site into `out/`                                                           |
+| `npm run test:e2e`  | Run the end-to-end and accessibility tests against `out/` (build first)                     |
+| `npx serve out`     | Preview the production build locally                                                        |
+| `npm run deploy`    | Build and upload a new release to the server (only from a clean `main` that matches GitHub) |
 
 ## Deployment
 
